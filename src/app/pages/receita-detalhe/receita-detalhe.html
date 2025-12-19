@@ -1,0 +1,43 @@
+<div class="container" *ngIf="receita">
+
+  <h2>{{ receita.nome }}</h2>
+
+  <img [src]="receita.imagem" [alt]="receita.nome" class="imagem">
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li *ngFor="let item of receita.ingredientes">
+      {{ item }}
+    </li>
+  </ul>
+
+  <h3>Modo de preparo</h3>
+  <p>{{ receita.preparo }}</p>
+
+  <p><strong>Tempo de preparo:</strong> {{ receita.tempo }}</p>
+  <p><strong>Rendimento:</strong> {{ receita.rendimento }}</p>
+
+  <hr>
+
+<h3 class="titulo-comentario">Minha dica / avaliação</h3>
+
+<textarea
+  placeholder="Deixe seu comentário"
+  [(ngModel)]="novoComentario">
+</textarea>
+
+<br>
+
+<button (click)="adicionarComentario()">Enviar</button>
+
+<div
+  class="comentario"
+  *ngFor="let c of comentarios; let i = index">
+
+  <span>{{ c }}</span>
+
+  <button class="btn-apagar" (click)="apagarComentario(i)">
+    Apagar
+  </button>
+</div>
+

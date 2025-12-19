@@ -1,0 +1,30 @@
+<div class="container">
+  <h1>Ceia Natalina 🎄</h1>
+
+  <p>Receitas especiais para sua ceia de Natal</p>
+
+  <div class="categorias">
+    <a routerLink="/categoria/1">🍗 Comidas Típicas</a>
+    <a routerLink="/categoria/2">🍹 Bebidas</a>
+    <a routerLink="/categoria/3">🍰 Sobremesas</a>
+    <a routerLink="/categoria/4">🥨 Aperitivos</a>
+    <a routerLink="/cadastrar-receita" class="btn-cadastrar">Cadastrar Receita</a>
+  </div>
+</div>
+<div class="contador">
+  <h2>Faltam</h2>
+
+  <div class="tempo">
+    <div class="caixa">
+      <span class="numero">{{ dias }}</span>
+      <span class="texto">Dias</span>
+    </div>
+
+    <div class="caixa">
+      <span class="numero">{{ horas }}</span>
+      <span class="texto">Horas</span>
+    </div>
+  </div>
+
+  <p>para o Natal 🎅🎄</p>
+</div>

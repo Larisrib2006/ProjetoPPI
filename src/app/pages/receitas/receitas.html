@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>Receitas</h2>
+
+  <div class="lista-receitas">
+    <div class="card" *ngFor="let receita of receitasFiltradas">
+      <img [src]="receita.imagem" [alt]="receita.nome">
+
+      <h3>{{ receita.nome }}</h3>
+
+      <a [routerLink]="['/receita', receita.id]">
+        Ver receita
+      </a>
+    </div>
+  </div>
+</div>

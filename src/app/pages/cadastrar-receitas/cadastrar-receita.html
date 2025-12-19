@@ -1,0 +1,47 @@
+<div class="container">
+  <h2>Cadastrar Receita</h2>
+
+  <form (ngSubmit)="salvar()">
+
+    <label>Nome da receita</label>
+    <input
+      type="text"
+      [(ngModel)]="receita.nome"
+      name="nome"
+      required
+    />
+
+    <label>Categoria</label>
+    <select
+      [(ngModel)]="receita.categoria"
+      name="categoria"
+      required
+    >
+      <option value="">Selecione</option>
+      <option [value]="1">Pratos Principais</option>
+      <option [value]="2">Bebidas</option>
+      <option [value]="3">Sobremesas</option>
+      <option [value]="4">Aperitivos</option>
+    </select>
+
+    <label>Imagem (URL)</label>
+    <input
+      type="text"
+      [(ngModel)]="receita.imagem"
+      name="imagem"
+      required
+    />
+
+    <label>Descrição</label>
+    <textarea
+      [(ngModel)]="receita.descricao"
+      name="descricao"
+      required
+    ></textarea>
+
+    <button type="submit">
+      Salvar
+    </button>
+
+  </form>
+</div>

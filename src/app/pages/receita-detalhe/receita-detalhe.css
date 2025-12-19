@@ -1,0 +1,73 @@
+/* IMAGEM DA RECEITA*/
+.imagem {
+  width: 100%;
+  max-width: 300px;      
+  height: auto;
+  display: block;
+  margin: 20px auto;      
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/*LISTAS*/
+ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+/* CAMPO DE COMENTÁRIO*/
+textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  resize: vertical;
+}
+
+/*BOTÃO  */
+button {
+  background-color: #b30000;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #800000;
+}
+
+/* COMENTÁRIOS*/
+.comentario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f0f0;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+/*BOTÃO APAGAR DE COMENTÁRIO */
+.btn-apagar {
+  background-color: #c0392b;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-apagar:hover {
+  background-color: #922b21;
+}
+
+/* TÍTULO "MINHA DICA*/
+.titulo-comentario {
+  margin-top: 30px;
+  color: #c2a504;
+  font-size: 1.3rem;
+}
