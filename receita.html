@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receita - Ceia Natalina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="container">
+            <h1><a href="index.html" style="color:white; text-decoration:none;">🎄 Ceia Natalina</a></h1>
+            <p>Detalhes da Receita</p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <!-- BOTÕES DE NAVEGAÇÃO -->
+        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+            <a href="index.html" class="btn btn-voltar">
+                <i class="fas fa-home"></i> Página Inicial
+            </a>
+            <a href="javascript:history.back()" class="btn btn-voltar">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </a>
+        </div>
+
+        <!-- RECEITA -->
+        <section class="receita-detalhes">
+            <!-- Título e imagem -->
+            <div class="receita-header">
+                <h2 id="receita-nome">
+                    <i class="fas fa-utensils"></i> Carregando receita...
+                </h2>
+                <div class="receita-imagem-grande">
+                    <img id="receita-imagem" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" alt="Imagem da receita">
+                </div>
+            </div>
+
+            <!-- Informações -->
+            <div class="receita-info-grid">
+                <div class="info-box">
+                    <i class="fas fa-clock"></i>
+                    <h4>Tempo de Preparo</h4>
+                    <p id="receita-tempo">--:--</p>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-users"></i>
+                    <h4>Rendimento</h4>
+                    <p id="receita-rendimento">-- porções</p>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-tags"></i>
+                    <h4>Categoria</h4>
+                    <p id="receita-categoria">Carregando...</p>
+                </div>
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="receita-section">
+                <h3><i class="fas fa-shopping-basket"></i> Ingredientes</h3>
+                <div class="section-content">
+                    <ul id="receita-ingredientes">
+                        <li>Carregando ingredientes...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modo de Preparo -->
+            <div class="receita-section">
+                <h3><i class="fas fa-mortar-pestle"></i> Modo de Preparo</h3>
+                <div class="section-content">
+                    <ol id="receita-preparo">
+                        <li>Carregando modo de preparo...</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMENTÁRIOS -->
+        <section class="comentarios-section">
+            <h3><i class="fas fa-comments"></i> Comentários</h3>
+            <p>Deixe sua opinião sobre esta receita (não precisa fazer login):</p>
+            
+            <!-- Formulário de comentário -->
+            <div class="comentario-form">
+                <form id="form-comentario">
+                    <div class="form-group">
+                        <label for="usuario"><i class="fas fa-user"></i> Seu Nome:</label>
+                        <input type="text" id="usuario" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="texto"><i class="fas fa-comment"></i> Seu Comentário:</label>
+                        <textarea id="texto" rows="4" placeholder="Digite seu comentário..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">
+                        <i class="fas fa-paper-plane"></i> Enviar Comentário
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lista de comentários -->
+            <div class="comentarios-lista">
+                <h4><i class="fas fa-comment-dots"></i> Comentários dos Visitantes</h4>
+                <div id="comentarios-container">
+                    <div class="loading">
+                        <p><i class="fas fa-spinner fa-spin"></i> Carregando comentários...</p>
+                    </div>
+                </div>
+                
+                <!-- Mensagem se não houver comentários -->
+                <div id="sem-comentarios" class="empty-message" style="display: none;">
+                    <i class="fas fa-comment-slash"></i>
+                    <h3>Nenhum comentário ainda</h3>
+                    <p>Seja o primeiro a comentar esta receita!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-info-circle"></i> Comente sem fazer login!</p>
+            <p><i class="fas fa-users"></i> INFO 4V - Projeto Ceia Natalina</p>
+            <p><i class="fas fa-database"></i> Banco de dados: Firebase Firestore</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT SIMPLES -->
+    <script>
+        // CONFIGURAÇÃO
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQIQyV_dkVYQpB-QStPekZC91sLMwxX58",
+            authDomain: "ceia-natalina-611fb.firebaseapp.com",
+            projectId: "ceia-natalina-611fb",
+            storageBucket: "ceia-natalina-611fb.firebasestorage.app",
+            messagingSenderId: "527384258114",
+            appId: "1:527384258114:web:de6a366417ea96a0b36fdb",
+            measurementId: "G-HJBC894EKM"
+        };
+        
+        // Pega ID da receita da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const receitaId = urlParams.get('id');
+        
+        // Elementos da página
+        const elementos = {
+            nome: document.getElementById('receita-nome'),
+            imagem: document.getElementById('receita-imagem'),
+            tempo: document.getElementById('receita-tempo'),
+            rendimento: document.getElementById('receita-rendimento'),
+            categoria: document.getElementById('receita-categoria'),
+            ingredientes: document.getElementById('receita-ingredientes'),
+            preparo: document.getElementById('receita-preparo'),
+            comentariosContainer: document.getElementById('comentarios-container'),
+            semComentarios: document.getElementById('sem-comentarios'),
+            form: document.getElementById('form-comentario'),
+            usuarioInput: document.getElementById('usuario'),
+            textoInput: document.getElementById('texto')
+        };
+        
+        // DADOS DE EXEMPLO (substitua pelos seus dados do Firebase)
+        const receitasExemplo = {
+            "peru-natal": {
+                nome: "Peru de Natal Assado",
+                imagem: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
+                tempo: "3 horas",
+                rendimento: "10 porções",
+                categoria: "Comidas Típicas",
+                ingredientes: [
+                    "1 peru de 5kg",
+                    "Sal a gosto",
+                    "Pimenta-do-reino",
+                    "200g de manteiga",
+                    "Ramos de alecrim",
+                    "Folhas de sálvia",
+                    "2 cebolas grandes",
+                    "4 dentes de alho",
+                    "1 limão",
+                    "1 xícara de vinho branco"
+                ],
+                preparo: [
+                    "Lave bem o peru e seque com papel toalha",
+                    "Tempere com sal e pimenta por dentro e por fora",
+                    "Misture a manteiga amolecida com as ervas picadas",
+                    "Com cuidado, levante a pele do peito e espalhe a manteiga",
+                    "Coloque cebolas, alho e limão cortados dentro do peru",
+                    "Asse em forno pré-aquecido a 180°C por 3 horas",
+                    "A cada 30 minutos, regue com o vinho branco",
+                    "Deixe descansar por 15 minutos antes de servir"
+                ]
+            },
+            "vinho-quente": {
+                nome: "Vinho Quente Especial",
+                imagem: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800",
+                tempo: "25 minutos",
+                rendimento: "6 porções",
+                categoria: "Bebidas",
+                ingredientes: [
+                    "1 garrafa de vinho tinto",
+                    "1 laranja fatiada",
+                    "1 maçã fatiada",
+                    "3 cravos-da-índia",
+                    "2 paus de canela",
+                    "3 colheres de açúcar",
+                    "1 xícara de água",
+                    "1 dose de conhaque (opcional)"
+                ],
+                preparo: [
+                    "Em uma panela grande, coloque o vinho tinto",
+                    "Adicione as frutas fatiadas",
+                    "Incorpore os cravos, canela e açúcar",
+                    "Adicione a água e misture bem",
+                    "Aqueça em fogo baixo por 20 minutos",
+                    "NÃO DEIXE FERVER - mantenha em temperatura morna",
+                    "Se desejar, adicione conhaque no final",
+                    "Sirva quente em canecas"
+                ]
+            }
+        };
+        
+        // 1. FUNÇÃO PRINCIPAL
+        async function carregarPagina() {
+            console.log("Carregando receita:", receitaId);
+            
+            if (!receitaId) {
+                mostrarErro("Receita não encontrada!");
+                return;
+            }
+            
+            // Carrega dados da receita
+            carregarReceita();
+            
+            // Carrega comentários
+            carregarComentarios();
+            
+            // Configura formulário
+            configurarFormulario();
+        }
+        
+        // 2. CARREGA DADOS DA RECEITA
+        function carregarReceita() {
+            // Busca dados (exemplo - substitua pelo Firebase)
+            let receita = receitasExemplo[receitaId];
+            
+            // Se não encontrou nos exemplos, cria uma padrão
+            if (!receita) {
+                receita = {
+                    nome: "Receita Especial de Natal",
+                    imagem: "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800",
+                    tempo: "1 hora",
+                    rendimento: "4 porções",
+                    categoria: "Especial",
+                    ingredientes: ["Ingrediente 1", "Ingrediente 2", "Ingrediente 3"],
+                    preparo: ["Passo 1", "Passo 2", "Passo 3"]
+                };
+            }
+            
+            // ATUALIZA A PÁGINA
+            elementos.nome.innerHTML = `<i class="fas fa-utensils"></i> ${receita.nome}`;
+            elementos.imagem.src = receita.imagem;
+            elementos.imagem.alt = receita.nome;
+            elementos.tempo.textContent = receita.tempo;
+            elementos.rendimento.textContent = receita.rendimento;
+            elementos.categoria.textContent = receita.categoria;
+            
+            // Ingredientes
+            elementos.ingredientes.innerHTML = receita.ingredientes
+                .map(ing => `<li>${ing}</li>`)
+                .join('');
+            
+            // Modo de preparo
+            elementos.preparo.innerHTML = receita.preparo
+                .map((passo, index) => `<li>${passo}</li>`)
+                .join('');
+        }
+        
+        // 3. CARREGA COMENTÁRIOS
+        function carregarComentarios() {
+            // Tenta pegar do localStorage
+            let comentarios = JSON.parse(localStorage.getItem('comentarios_' + receitaId)) || [];
+            
+            // Se não tem, usa exemplos
+            if (comentarios.length === 0) {
+                comentarios = [
+                    {
+                        usuario: "Maria Silva",
+                        texto: "Fiz essa receita no Natal passado e todo mundo amou! O peru ficou suculento e saboroso.",
+                        data: "2025-12-20T14:30:00"
+                    },
+                    {
+                        usuario: "João Santos",
+                        texto: "O vinho quente é perfeito para as noites frias de dezembro. Adicionei um pouco de mel e ficou ainda melhor!",
+                        data: "2025-12-19T20:15:00"
+                    }
+                ];
+            }
+            
+            mostrarComentarios(comentarios);
+        }
+        
+        // 4. MOSTRA COMENTÁRIOS NA TELA
+        function mostrarComentarios(comentarios) {
+            elementos.comentariosContainer.innerHTML = '';
+            
+            if (comentarios.length === 0) {
+                elementos.semComentarios.style.display = 'block';
+                return;
+            }
+            
+            elementos.semComentarios.style.display = 'none';
+            
+            // Ordena do mais recente para o mais antigo
+            comentarios.sort((a, b) => new Date(b.data) - new Date(a.data));
+            
+            // Adiciona cada comentário
+            comentarios.forEach(comentario => {
+                const dataFormatada = new Date(comentario.data).toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const div = document.createElement('div');
+                div.className = 'comentario-item';
+                div.innerHTML = `
+                    <div class="comentario-header">
+                        <strong><i class="fas fa-user"></i> ${comentario.usuario}</strong>
+                        <span class="comentario-data">${dataFormatada}</span>
+                    </div>
+                    <div class="comentario-texto">
+                        <p>${comentario.texto}</p>
+                    </div>
+                `;
+                
+                elementos.comentariosContainer.appendChild(div);
+            });
+        }
+        
+        // 5. CONFIGURA FORMULÁRIO DE COMENTÁRIO
+        function configurarFormulario() {
+            elementos.form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const usuario = elementos.usuarioInput.value.trim();
+                const texto = elementos.textoInput.value.trim();
+                
+                if (!usuario || !texto) {
+                    alert('Por favor, preencha todos os campos!');
+                    return;
+                }
+                
+                // Cria novo comentário
+                const novoComentario = {
+                    usuario: usuario,
+                    texto: texto,
+                    data: new Date().toISOString()
+                };
+                
+                // Salva no localStorage
+                let comentarios = JSON.parse(localStorage.getItem('comentarios_' + receitaId)) || [];
+                comentarios.push(novoComentario);
+                localStorage.setItem('comentarios_' + receitaId, JSON.stringify(comentarios));
+                
+                // Limpa formulário
+                elementos.usuarioInput.value = '';
+                elementos.textoInput.value = '';
+                
+                // Atualiza lista
+                mostrarComentarios(comentarios);
+                
+                // Feedback
+                alert('Comentário enviado com sucesso!');
+            });
+        }
+        
+        // 6. MOSTRA ERRO
+        function mostrarErro(mensagem) {
+            elementos.nome.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Erro`;
+            elementos.ingredientes.innerHTML = `<div class="error-message">${mensagem}</div>`;
+        }
+        
+        // INICIA TUDO
+        document.addEventListener('DOMContentLoaded', carregarPagina);
+    </script>
+</body>
+</html>

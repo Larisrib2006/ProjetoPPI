@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceia Natalina - Receitas de Natal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="container">
+            <h1><a href="index.html">🎄 Ceia Natalina</a></h1>
+            <p>Receitas deliciosas para o seu Natal</p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <section class="intro" style="text-align: center; margin-bottom: 3rem; padding: 2rem; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h2 style="color: #c62828; margin-bottom: 1rem;">🎉 Bem-vindo ao Ceia Natalina!</h2>
+            <p style="color: #666; font-size: 1.1rem;">Encontre as melhores receitas para sua ceia de Natal organizadas por categorias.</p>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="categorias-section">
+            <h2 style="color: #2e7d32; text-align: center; margin-bottom: 1rem; font-size: 1.8rem;">📂 Categorias de Receitas</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Escolha uma categoria para ver as receitas:</p>
+            
+            <div class="categorias-grid" id="categorias-container">
+                <!-- As categorias serão carregadas aqui -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Carregando categorias...
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMAÇÕES -->
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <i style="font-size: 2.5rem; color: #c62828; margin-bottom: 1rem;" class="fas fa-utensils"></i>
+                <h3 style="color: #2e7d32; margin-bottom: 0.5rem;">Receitas Completas</h3>
+                <p style="color: #666;">Ingredientes, modo de preparo, tempo e rendimento</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <i style="font-size: 2.5rem; color: #c62828; margin-bottom: 1rem;" class="fas fa-comments"></i>
+                <h3 style="color: #2e7d32; margin-bottom: 0.5rem;">Comentários</h3>
+                <p style="color: #666;">Compartilhe suas experiências sem precisar de login</p>
+            </div>
+            <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <i style="font-size: 2.5rem; color: #c62828; margin-bottom: 1rem;" class="fas fa-mobile-alt"></i>
+                <h3 style="color: #2e7d32; margin-bottom: 0.5rem;">Responsivo</h3>
+                <p style="color: #666;">Acesse de qualquer dispositivo: celular, tablet ou computador</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-users"></i> Desenvolvido por: Arlley, Larissa e Rayka</p>
+            <p><i class="fas fa-graduation-cap"></i> Turma: INFO 4V - Data: 26/11/2025</p>
+            <p class="tech">
+                <i class="fas fa-code"></i> Tecnologias: HTML5, CSS3, JavaScript e Firebase
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // CONFIGURAÇÃO DO FIREBASE
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQIQyV_dkVYQpB-QStPekZC91sLMwxX58",
+            authDomain: "ceia-natalina-611fb.firebaseapp.com",
+            projectId: "ceia-natalina-611fb",
+            storageBucket: "ceia-natalina-611fb.firebasestorage.app",
+            messagingSenderId: "527384258114",
+            appId: "1:527384258114:web:de6a366417ea96a0b36fdb",
+            measurementId: "G-HJBC894EKM"
+        };
+        
+        // FUNÇÃO PRINCIPAL
+        async function carregarCategorias() {
+            const container = document.getElementById('categorias-container');
+            
+            try {
+                console.log("Carregando categorias...");
+                
+                // Dados de exemplo (substitua por chamada ao Firebase)
+                const categorias = [
+                    {
+                        id: "comidas",
+                        nome: "Comidas Típicas",
+                        descricao: "Pratos principais da ceia de Natal",
+                        icone: "🍗"
+                    },
+                    {
+                        id: "bebidas",
+                        nome: "Bebidas",
+                        descricao: "Drinks e bebidas para celebrar",
+                        icone: "🥂"
+                    },
+                    {
+                        id: "sobremesas",
+                        nome: "Sobremesas",
+                        descricao: "Doces e sobremesas natalinas",
+                        icone: "🍰"
+                    }
+                ];
+                
+                // Limpa container
+                container.innerHTML = '';
+                
+                // Adiciona cada categoria
+                categorias.forEach(categoria => {
+                    const card = document.createElement('div');
+                    card.className = 'categoria-card';
+                    card.innerHTML = `
+                        <div class="categoria-icon">${categoria.icone}</div>
+                        <h3>${categoria.nome}</h3>
+                        <p>${categoria.descricao}</p>
+                        <a href="categoria.html?id=${categoria.id}" class="btn">
+                            Ver Receitas <i class="fas fa-arrow-right"></i>
+                        </a>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                console.log("Categorias carregadas com sucesso!");
+                
+            } catch (error) {
+                console.error("Erro:", error);
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h3>Erro ao carregar categorias</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Executa quando a página carrega
+        document.addEventListener('DOMContentLoaded', carregarCategorias);
+    </script>
+</body>
+</html>

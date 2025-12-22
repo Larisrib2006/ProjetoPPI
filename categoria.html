@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categoria - Ceia Natalina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="container">
+            <h1><a href="index.html">🎄 Ceia Natalina</a></h1>
+            <p>Receitas por Categoria</p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <!-- BOTÃO VOLTAR -->
+        <div style="margin: 20px 0;">
+            <a href="index.html" class="btn-voltar">
+                <i class="fas fa-arrow-left"></i> Voltar para Categorias
+            </a>
+        </div>
+
+        <!-- TÍTULO DA CATEGORIA -->
+        <section style="text-align: center; margin: 30px 0; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h2 id="categoria-titulo" style="color: #2e7d32;">
+                <i class="fas fa-folder-open"></i> Carregando...
+            </h2>
+            <p id="categoria-descricao" style="color: #666;">Carregando descrição...</p>
+        </section>
+
+        <!-- LISTA DE RECEITAS -->
+        <section class="receitas-section">
+            <h3 style="color: #2e7d32; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #4caf50;">
+                <i class="fas fa-utensils"></i> Receitas Disponíveis
+            </h3>
+            
+            <div class="receitas-grid" id="receitas-container">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Carregando receitas...
+                </div>
+            </div>
+            
+            <!-- Mensagem se não houver receitas -->
+            <div id="sem-receitas" style="display: none;">
+                <div class="empty-message">
+                    <i class="fas fa-utensil-spoon"></i>
+                    <h3>Nenhuma receita encontrada</h3>
+                    <p>Esta categoria ainda não tem receitas cadastradas.</p>
+                    <p>Volte mais tarde!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-users"></i> INFO 4V - Ceia Natalina</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Pega o ID da categoria da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoriaId = urlParams.get('id');
+        
+        console.log("ID da categoria:", categoriaId);
+        
+        // Elementos da página
+        const tituloEl = document.getElementById('categoria-titulo');
+        const descricaoEl = document.getElementById('categoria-descricao');
+        const receitasContainer = document.getElementById('receitas-container');
+        const semReceitasEl = document.getElementById('sem-receitas');
+        
+        // Dados de exemplo
+        const categorias = {
+            "comidas": {
+                nome: "Comidas Típicas",
+                descricao: "Pratos principais da ceia de Natal",
+                receitas: [
+                    {
+                        id: "peru-natal",
+                        nome: "Peru de Natal Assado",
+                        imagem: "https://images.unsplash.com/photo-1544025162-d76694265947?w=400",
+                        descricao: "Peru tradicional temperado com ervas",
+                        tempo: "3 horas",
+                        rendimento: "10 porções"
+                    },
+                    {
+                        id: "chester",
+                        nome: "Chester Recheado",
+                        imagem: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400",
+                        descricao: "Chester suculento com recheio especial",
+                        tempo: "2 horas",
+                        rendimento: "8 porções"
+                    }
+                ]
+            },
+            "bebidas": {
+                nome: "Bebidas",
+                descricao: "Drinks e bebidas para celebrar",
+                receitas: [
+                    {
+                        id: "vinho-quente",
+                        nome: "Vinho Quente Especial",
+                        imagem: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400",
+                        descricao: "Bebida quente perfeita para o Natal",
+                        tempo: "25 minutos",
+                        rendimento: "6 porções"
+                    },
+                    {
+                        id: "coquetel-natal",
+                        nome: "Coquetel de Natal",
+                        imagem: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400",
+                        descricao: "Drink refrescante com toque natalino",
+                        tempo: "10 minutos",
+                        rendimento: "1 porção"
+                    }
+                ]
+            },
+            "sobremesas": {
+                nome: "Sobremesas",
+                descricao: "Doces e sobremesas natalinas",
+                receitas: [
+                    {
+                        id: "rabanada",
+                        nome: "Rabanada Cremosa",
+                        imagem: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400",
+                        descricao: "Clássico doce de Natal",
+                        tempo: "30 minutos",
+                        rendimento: "15 unidades"
+                    },
+                    {
+                        id: "pave",
+                        nome: "Pavê de Chocolate",
+                        imagem: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+                        descricao: "Sobremesa cremosa e deliciosa",
+                        tempo: "1 hora",
+                        rendimento: "12 porções"
+                    }
+                ]
+            }
+        };
+        
+        // Função principal
+        function carregarPaginaCategoria() {
+            if (!categoriaId) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Carrega informações da categoria
+            const categoria = categorias[categoriaId];
+            
+            if (categoria) {
+                tituloEl.innerHTML = `<i class="fas fa-folder-open"></i> ${categoria.nome}`;
+                descricaoEl.textContent = categoria.descricao;
+                
+                // Limpa container
+                receitasContainer.innerHTML = '';
+                
+                // Verifica se tem receitas
+                if (!categoria.receitas || categoria.receitas.length === 0) {
+                    receitasContainer.style.display = 'none';
+                    semReceitasEl.style.display = 'block';
+                    return;
+                }
+                
+                // Mostra as receitas
+                semReceitasEl.style.display = 'none';
+                
+                // Para cada receita, cria um card
+                categoria.receitas.forEach(receita => {
+                    const card = document.createElement('div');
+                    card.className = 'receita-card';
+                    
+                    card.innerHTML = `
+                        <div class="receita-imagem">
+                            <img src="${receita.imagem}" alt="${receita.nome}">
+                        </div>
+                        <div class="receita-info">
+                            <h4>${receita.nome}</h4>
+                            <p class="receita-desc">${receita.descricao}</p>
+                            <div class="receita-meta">
+                                <span><i class="fas fa-clock"></i> ${receita.tempo}</span>
+                                <span><i class="fas fa-users"></i> ${receita.rendimento}</span>
+                            </div>
+                            <a href="receita.html?id=${receita.id}" class="btn">
+                                Ver Receita <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    `;
+                    
+                    receitasContainer.appendChild(card);
+                });
+                
+            } else {
+                // Categoria não encontrada
+                tituloEl.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Categoria não encontrada`;
+                descricaoEl.textContent = "A categoria solicitada não existe.";
+            }
+        }
+        
+        // Executa quando a página carrega
+        document.addEventListener('DOMContentLoaded', carregarPaginaCategoria);
+    </script>
+</body>
+</html>

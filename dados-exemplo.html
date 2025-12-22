@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Dados de Exemplo</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; background: #4caf50; color: white; border: none; cursor: pointer; }
+        button:hover { background: #388e3c; }
+        .resultado { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Adicionar Dados de Exemplo no Firebase</h1>
+    <p>Use este arquivo para criar receitas de exemplo no seu Firestore.</p>
+    
+    <div id="resultado"></div>
+    
+    <script type="module">
+        const firebaseConfig = {
+            apiKey: "AIzaSyDQIQyV_dkVYQpB-QStPekZC91sLMwxX58",
+            authDomain: "ceia-natalina-611fb.firebaseapp.com",
+            projectId: "ceia-natalina-611fb",
+            storageBucket: "ceia-natalina-611fb.firebasestorage.app",
+            messagingSenderId: "527384258114",
+            appId: "1:527384258114:web:de6a366417ea96a0b36fdb",
+            measurementId: "G-HJBC894EKM"
+        };
+        
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const resultado = document.getElementById('resultado');
+        
+        async function adicionarReceitas() {
+            resultado.innerHTML = "Adicionando receitas...";
+            
+            // IDs das suas categorias (SUBSTITUA COM OS SEUS IDs)
+            const ID_COMIDAS = "9KuNDf1BbCtKg6y3z20j";      // Comidas Típicas
+            const ID_BEBIDAS = "O8E5QuSjEBHS5fy77tAw";     // Bebidas
+            const ID_SOBREMESAS = "qgns55tAAyBBRUznYhq0";  // Sobremesas
+            
+            const receitas = [
+                {
+                    nome: "Peru de Natal Assado",
+                    imagem: "https://images.unsplash.com/photo-1544025162-d76694265947?w=400",
+                    ingredientes: "1 peru de 5kg, sal, pimenta-do-reino, manteiga, alecrim, sálvia, 2 cebolas, 4 dentes de alho, 1 limão, 1 xícara de vinho branco",
+                    modoPreparo: "1. Tempere o peru com sal e pimenta. 2. Misture manteiga amolecida com as ervas picadas. 3. Espalhe a manteiga por baixo da pele do peru. 4. Coloque cebolas e limão dentro do peru. 5. Asse em forno pré-aquecido a 180°C por 3 horas, regando com o vinho periodicamente.",
+                    tempo: "3 horas",
+                    rendimento: "10 porções",
+                    categoria: ID_COMIDAS
+                },
+                {
+                    nome: "Rabanada Cremosa",
+                    imagem: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400",
+                    ingredientes: "1 pão francês ontem, 2 ovos, 1 xícara de leite, 1 colher de açúcar, 1 colher de canela em pó, óleo para fritar, açúcar e canela para polvilhar",
+                    modoPreparo: "1. Corte o pão em fatias grossas. 2. Misture ovos, leite e açúcar. 3. Passe as fatias na mistura. 4. Frite em óleo quente até dourar. 5. Polvilhe com açúcar e canela.",
+                    tempo: "30 minutos",
+                    rendimento: "15 unidades",
+                    categoria: ID_SOBREMESAS
+                },
+                {
+                    nome: "Vinho Quente Especial",
+                    imagem: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400",
+                    ingredientes: "1 garrafa de vinho tinto, 1 laranja, 1 maçã, 3 cravos-da-índia, 2 canelas em pau, 3 colheres de açúcar, 1 xícara de água",
+                    modoPreparo: "1. Corte as frutas em rodelas. 2. Em uma panela, coloque todos os ingredientes. 3. Aqueça em fogo baixo por 20 minutos sem ferver. 4. Sirva quente.",
+                    tempo: "25 minutos",
+                    rendimento: "6 porções",
+                    categoria: ID_BEBIDAS
+                }
+            ];
+            
+            try {
+                for (const receita of receitas) {
+                    await addDoc(collection(db, "receitas"), receita);
+                    resultado.innerHTML += `<p>✅ ${receita.nome} adicionada!</p>`;
+                }
+                resultado.innerHTML += "<h3>🎉 Todas as receitas foram adicionadas com sucesso!</h3>";
+                resultado.innerHTML += "<p>Agora você pode testar o site completo.</p>";
+            } catch (error) {
+                resultado.innerHTML = `<p style="color:red">❌ Erro: ${error.message}</p>`;
+            }
+        }
+        
+        // Botão para adicionar dados
+        const botao = document.createElement('button');
+        botao.textContent = "Clique aqui para adicionar receitas de exemplo";
+        botao.onclick = adicionarReceitas;
+        document.body.appendChild(botao);
+    </script>
+</body>
+</html>
